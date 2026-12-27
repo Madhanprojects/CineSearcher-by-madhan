@@ -12,18 +12,14 @@ const DeleteAlert = ({ isOpen, movie, onClose, onSubmit }) => (
       <Trans
         components={{ bold: <strong /> }}
         i18nKey="history.deleteAlert.message"
-        values={{
-          DeleteElementTitle: movie?.Title,
-        }}
+        values={{ DeleteElementTitle: movie?.Title }}
       />
     }
     title={
       <Trans
         components={{ bold: <strong /> }}
         i18nKey="history.deleteAlert.title"
-        values={{
-          DeleteElementTitle: movie?.Title,
-        }}
+        values={{ DeleteElementTitle: movie?.Title }}
       />
     }
     onClose={onClose}
