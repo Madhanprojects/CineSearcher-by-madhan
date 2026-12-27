@@ -1,11 +1,11 @@
 import React from "react";
 
 import initializeAxios from "apis/axios";
-import "components/commons/i18n";
 import ReactDOM from "react-dom/client";
 import { QueryClientProvider } from "react-query";
 import { BrowserRouter } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
+import "src/commons/i18n";
 import { QueryParamProvider } from "use-query-params";
 import { ReactRouter5Adapter } from "use-query-params/adapters/react-router-5";
 import queryClient from "utils/queryClient";

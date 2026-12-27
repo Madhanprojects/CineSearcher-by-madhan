@@ -28,7 +28,8 @@
       "rated": "Rated:",
       "noRatings": "No ratings available.",
       "addToFavourites": "Add to favourites",
-      "removeFromFavourites": "Remove from favourites"
+      "removeFromFavourites": "Remove from favourites",
+      "field": "<strong>{{label}}</strong> {{value}}"
     },
     "filter": {
       "yearLabel": "Year:",
@@ -68,6 +69,7 @@
   },
   "notFound": {
     "title": "The page you're looking for can't be found",
-    "backToHome": "Back to home"
+    "backToHome": "Back to home",
+    "resultNotFound": "result not found"
   }
 }

@@ -11,3 +11,12 @@ export const useFetchMovies = params =>
 
     enabled: Boolean(params),
   });
+
+export const useFetchMovieDetails = params =>
+  useQuery({
+    queryKey: [QUERY_KEYS.MOVIEDETAILS, params],
+
+    queryFn: () => moviesApi.show(params),
+
+    enabled: Boolean(params),
+  });

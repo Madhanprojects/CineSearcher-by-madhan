@@ -1,14 +1,13 @@
 import React from "react";
 
 import PageLoader from "components/commons/PageLoader";
-import { t } from "i18next";
-import { Rating } from "neetoicons";
-import { Modal, Typography, Tag, Tooltip } from "neetoui";
-import { useFetchMovieDetails } from "src/Hooks/reactQuery/useMovieDetailsApi";
+import { useFetchMovieDetails } from "hooks/reactQuery/useMoviesApi";
+import { Modal } from "neetoui";
 import { useStoreFavorites } from "stores/useStoreFavorites";
 import { useShallow } from "zustand/shallow";
 
 import { Data } from "./Data";
+import { Header } from "./Header";
 
 export const MovieDetails = ({ movie, setOpenDetails }) => {
   const { setFavoriteMovies, favoriteMovies } = useStoreFavorites(
@@ -24,8 +23,9 @@ export const MovieDetails = ({ movie, setOpenDetails }) => {
     setOpenDetails(null);
   };
 
-  const isFavorite = () =>
-    favoriteMovies.some(mov => mov.imdbID.trim() === data.imdbID.trim());
+  const isFavorite = favoriteMovies.some(
+    mov => mov?.imdbID && mov.imdbID.trim() === data?.imdbID?.trim()
+  );
 
   const handleOnClick = data => {
     setFavoriteMovies(data);
@@ -34,41 +34,18 @@ export const MovieDetails = ({ movie, setOpenDetails }) => {
   return (
     <Modal isOpen={Boolean(movie)} size="large" onClose={handleClose}>
       {isLoading ? (
-        <div className="flex h-64 items-center justify-center">
+        <div className="flex h-40 items-center justify-center">
           <PageLoader />
         </div>
       ) : (
         <>
-          <Modal.Header>
-            <div className="flex items-center">
-              <Typography style="h1">
-                <strong>{data?.Title}</strong>
-              </Typography>
-              <Tooltip
-                position="right"
-                content={
-                  isFavorite()
-                    ? t("movies.details.removeFromFavourites")
-                    : t("movies.details.addToFavourites")
-                }
-              >
-                <button
-                  className="ml-2 flex items-center"
-                  type="button"
-                  onClick={() => handleOnClick(data)}
-                >
-                  <Rating fill={isFavorite() ? "black" : "None"} />
-                </button>
-              </Tooltip>
-            </div>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {data?.Genre?.split(", ").map(genre => (
-                <Tag key={genre} label={genre} style="secondary" />
-              ))}
-            </div>
-          </Modal.Header>
+          <Header
+            data={data}
+            handleOnClick={handleOnClick}
+            isFavorite={isFavorite}
+          />
           <Modal.Body className="space-y-2">
-            <Data {...{ data }} />
+            <Data data={data} />
           </Modal.Body>
         </>
       )}

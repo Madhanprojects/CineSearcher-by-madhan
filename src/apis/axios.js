@@ -1,4 +1,5 @@
 import axios from "axios";
+import { t } from "i18next";
 import { keysToCamelCase } from "neetocist";
 import { Toastr } from "neetoui";
 
@@ -10,9 +11,8 @@ const responseInterceptors = () => {
   axios.interceptors.response.use(response => {
     transformResponseKeysToCamelCase(response);
     if (response.data?.Response === "False") {
-      console.log(response.data?.Error);
       if (!(response.data?.Error === "Incorrect IMDb ID.")) {
-        Toastr.error(response.data?.Error || "No results found", {
+        Toastr.error(response.data?.Error || t("resultNotFound"), {
           autoClose: 1000,
         });
       }

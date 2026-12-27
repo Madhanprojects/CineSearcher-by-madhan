@@ -1,11 +1,11 @@
 import { useState, useMemo, useEffect } from "react";
 
 import PageLoader from "components/commons/PageLoader";
+import { useFetchMovies } from "hooks/reactQuery/useMoviesApi";
+import useDebounce from "hooks/useDebounce";
 import { t } from "i18next";
-import { NoData, Pagination } from "neetoui";
+import { NoData } from "neetoui";
 import { isEmpty } from "ramda";
-import { useFetchMovies } from "src/Hooks/reactQuery/useMoviesApi";
-import useDebounce from "src/Hooks/useDebounce";
 import {
   useQueryParams,
   StringParam,
@@ -14,8 +14,9 @@ import {
 } from "use-query-params";
 
 import { MovieCard } from "./Card";
+import MoviesPagination from "./Pagination";
 
-import { INITIAL_PAGE, Default_search_para } from "../constants";
+import { INITIAL_PAGE, Default_search_para, PAGE_SIZE } from "../constants";
 import { MovieDetails } from "../Details";
 
 export const MoviesList = () => {
@@ -31,15 +32,20 @@ export const MoviesList = () => {
 
   const debouncedSearch = useDebounce(searchedValue);
 
-  const moviesParams = useMemo(
-    () => ({
-      ...(debouncedSearch && { s: debouncedSearch }),
-      ...(debouncedSearch && { page }),
-      ...(yearFilter && { y: yearFilter }),
-      ...(type && { type }),
-    }),
-    [debouncedSearch, page, yearFilter, type]
-  );
+  const moviesParams = useMemo(() => {
+    const params = {};
+
+    if (debouncedSearch) {
+      params.s = debouncedSearch;
+      params.page = page;
+    }
+
+    if (yearFilter) params.y = yearFilter;
+
+    if (type) params.type = type;
+
+    return params;
+  }, [debouncedSearch, page, yearFilter, type]);
 
   const handlePageNavigation = nextPage => {
     setQuery({ page: nextPage }, "replaceIn");
@@ -59,7 +65,7 @@ export const MoviesList = () => {
       return;
     }
 
-    const totalPages = Math.ceil(Number(data.totalResults) / 10);
+    const totalPages = Math.ceil(Number(data.totalResults) / PAGE_SIZE);
 
     if (page > totalPages) {
       setQuery({ page: INITIAL_PAGE }, "replaceIn");
@@ -70,34 +76,30 @@ export const MoviesList = () => {
     <>
       <div className="flex min-h-screen flex-row items-start gap-5">
         {isFetching && <PageLoader />}
-        {isEmpty(moviesList) && !isFetching ? (
+        {isEmpty(moviesList) && !isFetching && (
           <NoData
             className="m-40 h-full w-full"
             title={t("common.noMoviesToShow")}
           />
-        ) : (
-          !isFetching && (
-            <div className="my-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-              {moviesList.map(movie => (
-                <MovieCard
-                  key={movie.imdbID}
-                  movie={movie}
-                  setOpenDetails={setOpenDetails}
-                />
-              ))}
-            </div>
-          )
+        )}
+        {!isFetching && (
+          <div className="my-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+            {moviesList.map(movie => (
+              <MovieCard
+                key={movie.imdbID}
+                movie={movie}
+                setOpenDetails={setOpenDetails}
+              />
+            ))}
+          </div>
         )}
       </div>
-      {totalMovies > 10 && (
-        <div className="fixed bottom-0 left-0 right-0 flex justify-start bg-white p-4 shadow-md">
-          <Pagination
-            count={totalMovies}
-            navigate={handlePageNavigation}
-            pageNo={page}
-            pageSize={10}
-          />
-        </div>
+      {totalMovies > PAGE_SIZE && (
+        <MoviesPagination
+          page={page}
+          totalMovies={totalMovies}
+          onPageChange={handlePageNavigation}
+        />
       )}
       {openDetails && (
         <MovieDetails movie={openDetails} setOpenDetails={setOpenDetails} />
