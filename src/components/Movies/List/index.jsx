@@ -2,7 +2,6 @@ import { useState, useMemo, useEffect } from "react";
 
 import PageLoader from "components/commons/PageLoader";
 import { useFetchMovies } from "hooks/reactQuery/useMoviesApi";
-import useDebounce from "hooks/useDebounce";
 import { t } from "i18next";
 import { NoData } from "neetoui";
 import { isEmpty } from "ramda";
@@ -16,6 +15,7 @@ import {
 import { MovieCard } from "./Card";
 import MoviesPagination from "./Pagination";
 
+import useDebounce from "../../../hooks/useDebounce";
 import { INITIAL_PAGE, Default_search_para, PAGE_SIZE } from "../constants";
 import { MovieDetails } from "../Details";
 
