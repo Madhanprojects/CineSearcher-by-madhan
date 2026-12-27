@@ -1,7 +1,7 @@
 import { Header } from "components/commons";
-import { ViewHistory } from "components/History/ViewHistory";
 import { MoviesList } from "components/Movies/List";
 import { SearchBar } from "components/Movies/SearchBar";
+import { ViewHistory } from "components/ViewHistory";
 
 export const Home = () => (
   <div className="min-h-screen">

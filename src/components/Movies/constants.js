@@ -14,3 +14,4 @@ export const CHECKOUT_FORM_VALIDATION_SCHEMA = yup.object().shape({
 });
 export const Default_search_para = "";
 export const INITIAL_PAGE = 1;
+export const PAGE_SIZE = 10;
